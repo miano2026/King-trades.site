@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#06120f">
+  <meta name="description" content="KINGTRADES.SITE — Deriv synthetic indices trading terminal">
+  <title>KINGTRADES.SITE | Trade it live</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brandmark">↗</span><span>KINGTRADES<span class="dot">.SITE</span></span></a>
+    <nav><a href="#markets">Markets</a><a href="#terminal">Trading</a><a href="#assistant">AI assistant</a></nav>
+    <button class="btn btn-outline" id="connectTop">Connect Deriv</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><i></i> DERIV SYNTHETIC INDICES • TRADING TERMINAL</div>
+      <h1>See it live.<br><span>Trade it now.</span></h1>
+      <p>One dashboard for Deriv synthetic indices, demo practice, real-account trading and an automated strategy assistant.</p>
+      <div class="hero-actions"><a class="btn btn-primary" href="#terminal">Open trading terminal →</a><a class="btn btn-outline" href="#markets">Explore markets</a></div>
+      <div class="hero-tags"><span>● Live market data</span><span>● Demo + Real</span><span>● AI-assisted automation</span></div>
+    </section>
+
+    <section class="ticker" aria-label="Market prices">
+      <div><b>VOL 10</b><strong id="price-R_10">—</strong><small id="change-R_10">Waiting for connection</small></div>
+      <div><b>VOL 25</b><strong id="price-R_25">—</strong><small id="change-R_25">Waiting for connection</small></div>
+      <div><b>VOL 50</b><strong id="price-R_50">—</strong><small id="change-R_50">Waiting for connection</small></div>
+      <div><b>VOL 75</b><strong id="price-R_75">—</strong><small id="change-R_75">Waiting for connection</small></div>
+      <div><b>VOL 100</b><strong id="price-R_100">—</strong><small id="change-R_100">Waiting for connection</small></div>
+    </section>
+
+    <section class="section" id="markets">
+      <div class="section-head"><div><div class="eyebrow">MARKET WATCH</div><h2>Choose your market</h2></div><span class="muted" id="marketStatus">Not connected</span></div>
+      <div class="market-grid">
+        <button class="market-card active" data-symbol="R_10"><span>Volatility 10</span><b>R_10</b><small>Lower volatility index</small></button>
+        <button class="market-card" data-symbol="R_25"><span>Volatility 25</span><b>R_25</b><small>Volatility index</small></button>
+        <button class="market-card" data-symbol="R_50"><span>Volatility 50</span><b>R_50</b><small>Volatility index</small></button>
+        <button class="market-card" data-symbol="R_75"><span>Volatility 75</span><b>R_75</b><small>Higher volatility index</small></button>
+        <button class="market-card" data-symbol="R_100"><span>Volatility 100</span><b>R_100</b><small>Higher volatility index</small></button>
+      </div>
+    </section>
+
+    <section class="section" id="terminal">
+      <div class="section-head"><div><div class="eyebrow">LIVE EXECUTION</div><h2>Trading terminal</h2></div><span class="status-pill" id="socketStatus"><i></i> Offline</span></div>
+      <div class="terminal-grid">
+        <div class="panel chart-panel">
+          <div class="panel-head"><div><b id="chartTitle">Volatility 10</b><small id="symbolLabel">R_10 · Synthetic index</small></div><span class="live-label">● LIVE TICKS</span></div>
+          <div class="quote" id="currentQuote">—</div>
+          <div class="chart-wrap"><canvas id="chart" aria-label="Recent price movement chart"></canvas></div>
+          <div class="chart-foot"><span>Recent tick prices</span><span id="tickCount">0 ticks</span></div>
+        </div>
+        <div class="panel trade-panel">
+          <div class="panel-head"><div><b>Place a trade</b><small>Deriv Options</small></div></div>
+          <label>Account type</label>
+          <div class="segmented"><button class="selected" data-account="demo">Demo</button><button data-account="real">Real money</button></div>
+          <label for="stake">Stake amount (USD)</label><input id="stake" type="number" min="0.35" max="1" step="0.01" value="0.50">
+          <div class="hint">Prototype safety cap: maximum $1 per trade.</div>
+          <label for="contract">Contract direction</label><select id="contract"><option value="CALL">Rise (CALL)</option><option value="PUT">Fall (PUT)</option></select>
+          <label for="duration">Duration</label><div class="inline-fields"><input id="duration" type="number" min="1" max="20" value="5"><select id="durationUnit"><option value="t">Ticks</option><option value="m">Minutes</option></select></div>
+          <button class="btn btn-primary full" id="tradeBtn" disabled>Connect Deriv to trade</button>
+          <p class="muted tiny">A price proposal is requested before every purchase. Check the quoted price before trading.</p>
+          <div class="trade-result" id="tradeResult">No trade submitted.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section automation-section" id="assistant">
+      <div class="section-head"><div><div class="eyebrow">AUTOMATION DESK</div><h2>AI trading assistant</h2></div><span class="status-pill">RULE-BASED BETA</span></div>
+      <div class="automation-grid">
+        <div class="panel">
+          <div class="panel-head"><div><b>Automatic strategy</b><small>Short-term tick momentum example</small></div><span class="status-pill" id="botStatus">Stopped</span></div>
+          <p class="muted">The bot watches recent ticks. Three consecutive rising ticks can trigger a Rise contract; three falling ticks can trigger a Fall contract. This is a simple rule-based strategy, not a predictive AI model and not a guarantee of profit.</p>
+          <div class="risk-grid">
+            <div><small>Stake per trade</small><b>$0.50</b></div>
+            <div><small>Max trades/session</small><b>3</b></div>
+            <div><small>Stop after losses</small><b>2</b></div>
+            <div><small>Session loss cap</small><b>$1.50</b></div>
+          </div>
+          <label class="check-row"><input type="checkbox" id="realAck"> I understand real-money trades can lose the full stake.</label>
+          <div class="automation-actions"><button class="btn btn-primary" id="startBot" disabled>Start demo automation</button><button class="btn btn-outline" id="stopBot" disabled>Stop automation</button></div>
+          <p class="tiny muted">Automation starts OFF. Real-account automation requires the checkbox, a real-account connection and a second confirmation. The safety limits are fixed in this starter version.</p>
+          <div class="trade-result" id="botLog">Bot is stopped. Connect a demo account to begin testing.</div>
+        </div>
+        <div class="panel assistant-panel">
+          <div class="panel-head"><div><b>Ask KING AI</b><small>Built-in trading helper</small></div><span class="ai-orb">✦</span></div>
+          <div class="chat" id="chat"><div class="bubble bot">Hello! I can explain Deriv contracts, the current bot rule, risk limits and how to use this terminal. I do not know the next market movement.</div></div>
+          <form id="chatForm" class="chat-form"><input id="chatInput" placeholder="Ask about trading or risk..." autocomplete="off"><button class="btn btn-primary" type="submit">Send</button></form>
+          <p class="tiny muted">This starter includes a local rule-based assistant. It does not send your messages to an AI provider. A hosted generative AI service can be added later with a server-side API key.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section connect-section" id="connect">
+      <div class="section-head"><div><div class="eyebrow">SECURE ACCOUNT CONNECTION</div><h2>Connect your Deriv account</h2></div></div>
+      <div class="panel connect-panel">
+        <div class="connect-copy"><b>Use your own Deriv account</b><p class="muted">Create a Deriv API application and a Personal Access Token with the <b>trade</b> scope. Use the account ID that matches the account type you select. Never share your password or token with anyone.</p><ol><li>Register your app at <a href="https://developers.deriv.com/" target="_blank" rel="noreferrer">Deriv Developers</a>.</li><li>Create a token with the minimum <b>trade</b> permission.</li><li>Enter the token and the matching account ID below.</li></ol></div>
+        <form id="connectForm" class="connect-form">
+          <label for="appId">Deriv App ID (site owner setup)</label><input id="appId" placeholder="Set on server as DERIV_APP_ID" disabled>
+          <label for="accountId">Deriv account ID</label><input id="accountId" placeholder="e.g. VRTC1234567" required>
+          <label for="apiToken">Personal Access Token</label><input id="apiToken" type="password" placeholder="Paste token for this connection only" required autocomplete="off">
+          <button class="btn btn-primary full" type="submit">Connect selected account</button>
+          <div class="tiny muted">Token is sent to this website's HTTPS server only to request a one-time connection URL. The server does not save or log it. Do not use a token with payment or account-management permissions.</div>
+          <div id="connectMessage" class="trade-result">Not connected.</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brandmark">↗</span><span>KINGTRADES<span class="dot">.SITE</span></span></a><span>Independent third-party interface. Not affiliated with Deriv.</span><span>Trading involves risk.</span></footer>
+  <script src="/app.js"></script>
+</body>
+</html>

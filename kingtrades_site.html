@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101019">
+<title>KINGTRADES.SITE — Trading Analysis</title>
+<style>
+:root{--bg:#101019;--panel:#171722;--panel2:#1d1d2a;--line:#30303d;--teal:#13c5b2;--teal2:#0b9f92;--red:#ef454d;--muted:#9292a3;--white:#f4f4f8;--gold:#d7aa53}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:14px/1.4 Inter,system-ui,Arial,sans-serif}
+header{height:64px;background:#14141e;border-bottom:1px solid #292936;display:flex;align-items:center;justify-content:space-between;padding:0 16px;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:1.3px;font-size:17px}.logo{width:36px;height:36px;border-radius:10px;background:var(--teal);color:#081a19;display:grid;place-items:center;font-weight:1000;font-size:20px}.brand span small{display:block;color:var(--teal);font-size:9px;letter-spacing:2px;margin-top:-2px}
+.pill{background:#20202c;border:1px solid #343442;padding:8px 12px;border-radius:9px;color:#d5d5df}
+main{max-width:1050px;margin:auto;padding:14px 14px 30px}.topline{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}.balance{color:var(--teal);font-weight:800}.status{font-size:11px;color:var(--gold);border:1px solid #66512c;padding:5px 9px;border-radius:20px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}.tab{background:transparent;border:1px solid #30303e;color:#aaaabb;border-radius:30px;padding:12px 5px;font-weight:700}.tab.active{background:#20202d;color:#fff;border-color:#454555}
+.market{display:flex;align-items:center;justify-content:space-between;padding:12px;background:var(--panel);border:1px solid #292936;border-radius:12px 12px 0 0}.market strong{display:block;font-size:15px}.market small{color:var(--muted)}.market select{background:#252532;color:#fff;border:1px solid #444451;border-radius:7px;padding:8px}
+.chart-wrap{height:300px;background:linear-gradient(180deg,#171722,#13131d);border:1px solid #292936;border-top:0;position:relative;overflow:hidden}.chart-wrap canvas{width:100%;height:100%;display:block}.price{position:absolute;right:8px;top:48%;background:var(--teal);color:#071b19;padding:5px 9px;border-radius:5px;font-weight:800;font-size:12px}
+.digits{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;padding:12px 0}.digit{background:#22222f;border:1px solid #393947;border-radius:50%;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;font-weight:800}.digit small{font-size:9px;color:#aaa}.digit.hot{border-color:var(--teal);box-shadow:0 0 0 1px #13c5b244}
+.controls{background:var(--panel);border:1px solid #2b2b38;border-radius:12px;padding:12px;margin-top:2px}.mode{display:grid;grid-template-columns:1fr 1fr;background:#101019;border-radius:8px;padding:3px;margin-bottom:12px}.mode button{border:0;background:transparent;color:#9999a9;padding:12px;font-weight:800;letter-spacing:1px;border-radius:6px}.mode button.active{background:#26303a;color:var(--teal)}
+.label{font-size:11px;color:var(--teal);font-weight:800;letter-spacing:1.5px;text-align:center}.stake-row{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--teal2);border-radius:12px;padding:8px 14px;margin:6px 0 10px}.stake-row button{background:none;border:0;color:var(--teal);font-size:26px;padding:0 8px}.stake-row input{background:transparent;border:0;color:#fff;text-align:center;font-size:22px;font-weight:800;width:100px;outline:0}
+.quick{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}.quick button{background:#171722;border:1px solid #30303d;border-radius:8px;color:#ddd;padding:10px 3px;font-weight:700}.quick button.selected{background:var(--teal);color:#071a18;border-color:var(--teal)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.metric{background:#171722;border:1px solid #30303d;border-radius:10px;padding:12px 6px;text-align:center}.metric label{display:block;font-size:10px;font-weight:800;letter-spacing:.6px;color:var(--muted)}.metric input{width:80%;margin-top:7px;text-align:center;background:transparent;border:0;color:#fff;font-size:20px;font-weight:800;outline:0}
+.signal{margin-top:12px;padding:12px;border:1px solid #66512c;background:#201c18;border-radius:10px;display:flex;justify-content:space-between;gap:8px;align-items:center}.signal strong{color:var(--gold)}.signal span{color:var(--teal);font-weight:800}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.action{border:0;border-radius:12px;padding:16px 10px;color:white;text-align:left;font-weight:800;font-size:17px}.action small{display:block;font-size:12px;margin-top:3px;opacity:.9}.even{background:#19b968}.odd{background:var(--red)}.action:disabled{opacity:.45}
+.note{font-size:11px;color:#8e8e9e;text-align:center;margin:12px 5px}.bottom{display:flex;justify-content:space-around;padding:13px 10px;background:#14141e;border-top:1px solid #292936;color:#9999aa}.bottom b{color:var(--teal)}.bottom span{text-align:center;font-size:12px}
+#message{min-height:20px;text-align:center;color:var(--teal);font-size:12px;margin-top:8px}
+@media(min-width:760px){main{padding-top:22px}.chart-wrap{height:380px}.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;align-items:start}.left .tabs{margin-top:0}.right .controls{margin-top:0}.digits{gap:8px}.digit{max-width:68px;justify-self:center;width:100%}}
+@media(max-width:420px){header{padding:0 10px}.brand{font-size:14px}.pill{font-size:11px;padding:7px}.chart-wrap{height:270px}.quick button{font-size:12px}.metrics{gap:5px}.metric{padding:10px 3px}.metric label{font-size:9px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">K</div><span>KINGTRADES<small>ANALYSIS PLATFORM</small></span></div>
+  <div class="pill">● <span style="color:var(--teal)">DEMO</span> &nbsp; <b class="balance">$10,013.50</b></div>
+</header>
+<main>
+  <div class="topline"><span class="status">ANALYSIS ONLY · NO REAL TRADES</span><span class="pill">● Market data: simulated</span></div>
+  <div class="layout">
+    <section class="left">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-market="Even / Odd">Even / Odd</button>
+        <button class="tab" data-market="Match / Differ">Match / Differ</button>
+        <button class="tab" data-market="Over / Under">Over / Under</button>
+      </div>
+      <div class="market"><div><strong>▥ &nbsp; <span id="marketName">Volatility 15 (1s) Index</span></strong><small> <span id="quote">8,123.29</span> &nbsp; <span style="color:var(--teal)">+1.50 (0.02%)</span></small></div>
+        <select id="symbol" aria-label="Select market"><option>Volatility 15 (1s) Index</option><option>Volatility 10 Index</option><option>Volatility 25 Index</option><option>Volatility 50 Index</option><option>Volatility 75 Index</option><option>Volatility 100 Index</option></select>
+      </div>
+      <div class="chart-wrap"><canvas id="chart"></canvas><div class="price" id="price">1.17885</div></div>
+      <div class="digits" id="digits"></div>
+    </section>
+    <section class="right">
+      <div class="controls">
+        <div class="mode"><button class="active" id="manual">MANUAL</button><button id="auto" title="Auto analysis only">AUTO ANALYSIS</button></div>
+        <div class="label">STAKE (DEMO)</div>
+        <div class="stake-row"><button id="minus" aria-label="Decrease stake">−</button><input id="stake" type="number" min="1" max="1000" value="5"><button id="plus" aria-label="Increase stake">+</button></div>
+        <div class="quick"><button data-stake="1">$1</button><button class="selected" data-stake="5">$5</button><button data-stake="10">$10</button><button data-stake="25">$25</button><button data-stake="50">$50</button><button data-stake="100">$100</button></div>
+        <div class="metrics">
+          <div class="metric"><label>◎ TARGET PROFIT</label><input id="target" type="number" value="10" min="1"></div>
+          <div class="metric"><label style="color:#ef646b">△ STOP LOSS</label><input id="stop" type="number" value="20" min="1"></div>
+          <div class="metric"><label style="color:var(--gold)">⌁ MULTIPLIER</label><input id="multiplier" type="number" value="2" min="1" max="100"></div>
+        </div>
+        <div class="signal"><strong id="signalTitle">LAST 6T · 3W · 3L</strong><span id="signalValue">+ $13.50</span></div>
+        <div class="actions"><button class="action even" id="even">Even <small>Analysis signal</small></button><button class="action odd" id="odd">Odd <small>Analysis signal</small></button></div>
+        <div id="message" aria-live="polite">Select a market and request an analysis signal.</div>
+      </div>
+      <p class="note">Signals are illustrative and based on simulated demo ticks. They are not predictions, guaranteed outcomes, or financial advice. No deposits, withdrawals, or real-money orders are supported.</p>
+    </section>
+  </div>
+</main>
+<div class="bottom"><span>▥<br><b>Trade</b></span><span>✦<br>AI Analysis</span><span>◷<br>History</span></div>
+<script>
+const canvas=document.getElementById('chart'),ctx=canvas.getContext('2d');
+let values=Array.from({length:90},(_,i)=>1.173+Math.sin(i/11)*.002+i*.000055+(Math.random()-.5)*.0008);
+let tick=0, wins=3, losses=3, mode='MANUAL';
+function draw(){
+ const dpr=window.devicePixelRatio||1,w=canvas.clientWidth,h=canvas.clientHeight;
+ canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ ctx.clearRect(0,0,w,h);ctx.strokeStyle='#30303b';ctx.lineWidth=1;
+ for(let i=1;i<5;i++){let y=h*i/5;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+ for(let i=1;i<7;i++){let x=w*i/7;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}
+ let min=Math.min(...values)-.001,max=Math.max(...values)+.001;
+ const pts=values.map((v,i)=>({x:i*w/(values.length-1),y:h-(v-min)/(max-min)*h*.86-h*.07}));
+ ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.closePath();
+ let grad=ctx.createLinearGradient(0,0,0,h);grad.addColorStop(0,'rgba(220,235,245,.18)');grad.addColorStop(1,'rgba(220,235,245,0)');ctx.fillStyle=grad;ctx.fill();
+ ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.strokeStyle='#e2e5ec';ctx.lineWidth=2.2;ctx.stroke();
+ document.getElementById('price').textContent=values.at(-1).toFixed(5);
+}
+function updateDigits(){
+ let counts=Array.from({length:10},()=>Math.floor(7+Math.random()*5)),sum=counts.reduce((a,b)=>a+b,0);
+ document.getElementById('digits').innerHTML=counts.map((n,i)=>`<div class="digit ${i===tick%10?'hot':''}">${i}<small>${(n/sum*100).toFixed(1)}%</small></div>`).join('');
+}
+function addTick(){let last=values.at(-1),next=last+(Math.random()-.48)*.00042;values.push(next);if(values.length>90)values.shift();tick++;draw();updateDigits();document.getElementById('quote').textContent=(8123.29+(next-1.178)*1500).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+document.getElementById('symbol').addEventListener('change',e=>{document.getElementById('marketName').textContent=e.target.value;document.getElementById('message').textContent='Market changed. Wait for more demo ticks before analysing.'});
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('message').textContent='Analysis type set to '+b.dataset.market+'.';}));
+document.querySelectorAll('[data-stake]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('stake').value=b.dataset.stake;document.querySelectorAll('[data-stake]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')}));
+const stake=document.getElementById('stake');
+document.getElementById('minus').onclick=()=>stake.value=Math.max(1,(+stake.value||1)-1);
+document.getElementById('plus').onclick=()=>stake.value=Math.min(1000,(+stake.value||1)+1);
+document.getElementById('manual').onclick=()=>{mode='MANUAL';document.getElementById('manual').classList.add('active');document.getElementById('auto').classList.remove('active');document.getElementById('message').textContent='Manual analysis mode selected.'};
+document.getElementById('auto').onclick=()=>{mode='AUTO ANALYSIS';document.getElementById('auto').classList.add('active');document.getElementById('manual').classList.remove('active');document.getElementById('message').textContent='Auto analysis is on: demo chart updates automatically. No trades will be placed.'};
+function analyse(side){
+ const last=values.slice(-12),up=last.at(-1)>last[0],even=Math.random()>.5;
+ const score=50+Math.floor(Math.random()*18),trend=up?'upward':'downward';
+ const suggestion=side==='Even'?(even?'Even':'Odd'):(even?'Odd':'Even');
+ document.getElementById('signalTitle').textContent='DEMO SIGNAL · '+suggestion.toUpperCase();
+ document.getElementById('signalValue').textContent=score+'% sample score';
+ document.getElementById('message').textContent=`${mode}: recent chart movement is ${trend}. This is a simulated indicator, not a reliable prediction. No trade was placed.`;
+}
+document.getElementById('even').onclick=()=>analyse('Even');
+document.getElementById('odd').onclick=()=>analyse('Odd');
+window.addEventListener('resize',draw);draw();updateDigits();setInterval(addTick,1000);
+</script>
+</body></html>
