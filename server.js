@@ -10,6 +10,12 @@ const PORT = process.env.PORT || 3000;
 app.use(helmet({ contentSecurityPolicy: false }));
 app.use(express.json({ limit: "10kb" }));
 
+// The App ID is public application metadata, not a secret.
+app.get("/api/config", (_req, res) => {
+  res.set("Cache-Control", "no-store");
+  res.json({ appId: process.env.DERIV_APP_ID || "" });
+});
+
 app.post("/api/deriv/otp", async (req, res) => {
   try {
     const { token, accountId } = req.body || {};
